@@ -111,7 +111,7 @@
   ],
   "knockoutMatches": [
     { "id": 73, "round": "Round of 32", "homeRef": "2A", "awayRef": "2B" },
-    { "id": 74, "round": "Round of 32", "homeRef": "1E", "awayRef": "3ABCDF" },
+    { "id": 74, "round": "Round of 32", "homeRef": "1E", "awayRef": "3D" },
     { "id": 75, "round": "Round of 32", "homeRef": "1F", "awayRef": "2C" },
     { "id": 76, "round": "Round of 32", "homeRef": "1C", "awayRef": "2F" },
     { "id": 77, "round": "Round of 32", "homeRef": "1I", "awayRef": "3CDFGH" },

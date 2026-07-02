@@ -73,8 +73,84 @@ const knockoutGrid = document.getElementById("knockout-grid");
 const championName = document.getElementById("champion-name");
 const resetBtn = document.getElementById("reset-btn");
 const randomBtn = document.getElementById("random-btn");
+const officialBtn = document.getElementById("official-btn");
 
 const MAX_GOALS = 20;
+
+const OFFICIAL_GROUP_RESULTS = {
+  400021440: { home: 1, away: 1 },
+  400021441: { home: 2, away: 1 },
+  400021442: { home: 1, away: 0 },
+  400021443: { home: 2, away: 0 },
+  400021444: { home: 0, away: 3 },
+  400021445: { home: 1, away: 0 },
+  400021446: { home: 4, away: 1 },
+  400021447: { home: 1, away: 1 },
+  400021448: { home: 3, away: 1 },
+  400021449: { home: 1, away: 1 },
+  400021450: { home: 6, away: 0 },
+  400021451: { home: 2, away: 1 },
+  400021452: { home: 4, away: 2 },
+  400021453: { home: 0, away: 1 },
+  400021454: { home: 0, away: 1 },
+  400021455: { home: 0, away: 3 },
+  400021456: { home: 1, away: 1 },
+  400021457: { home: 3, away: 0 },
+  400021458: { home: 4, away: 1 },
+  400021459: { home: 3, away: 2 },
+  400021460: { home: 0, away: 1 },
+  400021461: { home: 0, away: 0 },
+  400021462: { home: 2, away: 0 },
+  400021463: { home: 2, away: 0 },
+  400021464: { home: 7, away: 1 },
+  400021465: { home: 0, away: 0 },
+  400021466: { home: 2, away: 1 },
+  400021467: { home: 1, away: 0 },
+  400021468: { home: 0, away: 2 },
+  400021469: { home: 2, away: 1 },
+  400021470: { home: 2, away: 2 },
+  400021471: { home: 1, away: 1 },
+  400021472: { home: 5, away: 1 },
+  400021473: { home: 1, away: 3 },
+  400021474: { home: 5, away: 1 },
+  400021475: { home: 0, away: 4 },
+  400021476: { home: 2, away: 2 },
+  400021477: { home: 0, away: 0 },
+  400021478: { home: 1, away: 1 },
+  400021479: { home: 1, away: 1 },
+  400021480: { home: 1, away: 3 },
+  400021481: { home: 1, away: 5 },
+  400021482: { home: 0, away: 0 },
+  400021483: { home: 4, away: 0 },
+  400021484: { home: 0, away: 1 },
+  400021485: { home: 0, away: 0 },
+  400021486: { home: 1, away: 1 },
+  400021487: { home: 2, away: 2 },
+  400021488: { home: 1, away: 4 },
+  400021489: { home: 1, away: 4 },
+  400021490: { home: 3, away: 1 },
+  400021491: { home: 3, away: 2 },
+  400021492: { home: 3, away: 0 },
+  400021493: { home: 5, away: 0 },
+  400021494: { home: 2, away: 0 },
+  400021495: { home: 1, away: 3 },
+  400021496: { home: 3, away: 0 },
+  400021497: { home: 3, away: 3 },
+  400021498: { home: 3, away: 1 },
+  400021499: { home: 1, away: 2 },
+  400021500: { home: 3, away: 1 },
+  400021501: { home: 1, away: 0 },
+  400021502: { home: 1, away: 1 },
+  400021503: { home: 5, away: 0 },
+  400021504: { home: 1, away: 3 },
+  400021505: { home: 0, away: 0 },
+  400021506: { home: 0, away: 0 },
+  400021507: { home: 4, away: 2 },
+  400021508: { home: 0, away: 2 },
+  400021509: { home: 2, away: 1 },
+  400021510: { home: 1, away: 0 },
+  400021511: { home: 0, away: 1 }
+};
 
 init().catch((error) => {
   console.error(error);
@@ -132,6 +208,23 @@ function bindActions() {
     }
     render();
   });
+
+  if (officialBtn) {
+    officialBtn.addEventListener("click", () => {
+      for (const match of state.data.groupMatches) {
+        const result = OFFICIAL_GROUP_RESULTS[match.id];
+        state.picks.group[match.id] = result
+          ? { home: result.home, away: result.away }
+          : createEmptyGroupScore();
+      }
+
+      for (const key of Object.keys(state.picks.knockout)) {
+        state.picks.knockout[key] = null;
+      }
+
+      render();
+    });
+  }
 }
 
 function render() {
@@ -198,9 +291,14 @@ function renderTable(rows) {
       <tr>
         <th>#</th>
         <th>Team</th>
-        <th>Pts</th>
-        <th>GD</th>
+        <th>MP</th>
+        <th>W</th>
+        <th>D</th>
+        <th>L</th>
         <th>GF</th>
+        <th>GA</th>
+        <th>GD</th>
+        <th>Pts</th>
       </tr>
     </thead>
     <tbody></tbody>
@@ -212,9 +310,14 @@ function renderTable(rows) {
     tr.innerHTML = `
       <td>${idx + 1}</td>
       <td>${formatTeam(row.team)}</td>
-      <td>${row.pts}</td>
-      <td>${row.gd}</td>
+      <td>${row.mp}</td>
+      <td>${row.w}</td>
+      <td>${row.d}</td>
+      <td>${row.l}</td>
       <td>${row.gf}</td>
+      <td>${row.ga}</td>
+      <td>${row.gd}</td>
+      <td>${row.pts}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -355,6 +458,10 @@ function computeStandingsAndQualifiers() {
     const table = teams.map((team) => ({
       team,
       group,
+      mp: 0,
+      w: 0,
+      d: 0,
+      l: 0,
       pts: 0,
       gf: 0,
       ga: 0,
@@ -375,6 +482,9 @@ function computeStandingsAndQualifiers() {
       const hg = pick.home;
       const ag = pick.away;
 
+      home.mp += 1;
+      away.mp += 1;
+
       home.gf += hg;
       home.ga += ag;
       away.gf += ag;
@@ -382,11 +492,17 @@ function computeStandingsAndQualifiers() {
 
       if (hg > ag) {
         home.pts += 3;
+        home.w += 1;
+        away.l += 1;
       } else if (hg < ag) {
         away.pts += 3;
+        away.w += 1;
+        home.l += 1;
       } else {
         home.pts += 1;
         away.pts += 1;
+        home.d += 1;
+        away.d += 1;
       }
     }
 
